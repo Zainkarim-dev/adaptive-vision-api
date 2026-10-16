@@ -1,0 +1,30 @@
+services:
+  image-classifier-api:
+    build:
+      context: .
+      dockerfile: dockerfile
+    container_name: image-classifier-api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      PYTHONUNBUFFERED: "1"
+      FEEDBACK_DB_PATH: /app/data/feedback.sqlite3
+      FEEDBACK_API_KEY: ${FEEDBACK_API_KEY:-}
+    volumes:
+      - feedback-data:/app/data
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "curl",
+          "-f",
+          "http://localhost:8000/health",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+volumes:
+  feedback-data:

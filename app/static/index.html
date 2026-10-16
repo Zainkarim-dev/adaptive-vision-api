@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f5f2">
+  <meta name="description" content="Describe images and find objects with open-vocabulary visual recognition.">
+  <title>Still / Image Recognition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="wordmark" href="/" aria-label="Still home"><span class="mark" aria-hidden="true"></span>STILL<span class="wordmark-slash">/</span></a>
+    <div class="topbar-meta"><span class="live-dot" aria-hidden="true"></span><span id="service-status">CONNECTING</span><span class="meta-divider"></span><span>IMAGE RECOGNITION</span></div>
+  </header>
+
+  <main class="workspace">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="eyebrow"><span>01</span> VISUAL SEARCH DESK</div>
+      <h1 id="page-title">Look closer.</h1>
+      <p class="intro-copy">A caption for the scene. A closer look at what’s inside it.</p>
+    </section>
+
+    <section class="workbench" aria-label="Image recognition workspace">
+      <div class="input-column">
+        <div class="section-heading"><span class="section-index">A</span><h2>Image</h2><span class="section-hint">JPG / PNG / WEBP · UP TO 10 MB</span></div>
+        <input id="image-input" class="visually-hidden" type="file" accept="image/jpeg,image/png,image/webp">
+        <button id="dropzone" class="dropzone" type="button" aria-label="Choose or drop an image">
+          <span id="drop-empty" class="drop-empty">
+            <span class="upload-glyph" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14.5v4A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="drop-title">Drop an image here</span>
+            <span class="drop-subtitle">or <span class="text-link">browse files</span></span>
+          </span>
+          <span id="preview-wrap" class="preview-wrap" hidden>
+            <img id="image-preview" alt="Selected image preview">
+            <span class="preview-change">CHANGE IMAGE <span aria-hidden="true">↗</span></span>
+          </span>
+        </button>
+        <div class="file-meta"><span id="file-name">NO IMAGE SELECTED</span><span id="file-size"></span></div>
+
+        <div class="controls-block">
+          <label class="field-label" for="search-labels">LOOK FOR <span>OPTIONAL</span></label>
+          <div class="label-input-wrap">
+            <input id="search-labels" type="text" maxlength="500" placeholder="e.g. red mug, houseplant, bicycle" autocomplete="off">
+            <span class="input-count" id="label-count">0 / 50</span>
+          </div>
+          <p class="field-note">Separate labels with commas. Leave blank for broad object search.</p>
+        </div>
+
+        <button id="analyze-button" class="primary-button" type="button" disabled>
+          <span>Analyze image</span>
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="privacy-note"><span class="privacy-mark" aria-hidden="true"></span>Images are processed for this request and not saved unless you submit feedback.</p>
+      </div>
+
+      <div class="results-column" aria-live="polite" aria-busy="false">
+        <div class="section-heading"><span class="section-index">B</span><h2>Readout</h2><span id="result-device" class="section-hint">AWAITING IMAGE</span></div>
+        <div id="results-empty" class="results-empty">
+          <div class="empty-crosshair" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          <p>Nothing in frame yet.</p>
+          <span>Add an image to begin the analysis.</span>
+        </div>
+        <div id="loading-state" class="loading-state" hidden>
+          <div class="scan-line" aria-hidden="true"></div>
+          <span class="loading-label">READING THE FRAME</span>
+          <div class="loading-track"><span></span></div>
+          <p>First analysis may take a moment while models load.</p>
+        </div>
+        <div id="error-state" class="error-state" role="alert" hidden></div>
+        <div id="results-content" class="results-content" hidden>
+          <div class="result-block caption-block">
+            <div class="result-label">SCENE CAPTION <span class="result-rule"></span></div>
+            <p id="caption-text" class="caption-text"></p>
+          </div>
+          <div class="result-block">
+            <div class="result-label">DETECTED OBJECTS <span id="object-count" class="result-count">00</span><span class="result-rule"></span></div>
+            <div id="object-list" class="object-list"></div>
+          </div>
+          <div id="learned-block" class="result-block learned-block" hidden>
+            <div class="result-label">VISUAL MEMORY <span class="result-rule"></span></div>
+            <div id="learned-list" class="learned-list"></div>
+          </div>
+          <div class="result-footer"><span id="result-summary"></span><button id="teach-toggle" class="quiet-button" type="button">+ CORRECT THIS RESULT</button></div>
+          <form id="feedback-form" class="feedback-form" hidden>
+            <div class="feedback-heading"><span>TEACH THIS IMAGE</span><button id="feedback-close" class="icon-button" type="button" aria-label="Close feedback form">×</button></div>
+            <p>Submit the labels that should describe this image. The image and labels are saved to improve visual matching.</p>
+            <label class="field-label" for="feedback-labels">CORRECT LABELS <span>COMMA SEPARATED</span></label>
+            <input id="feedback-labels" type="text" maxlength="1000" placeholder="e.g. espresso machine, ceramic mug" required>
+            <label class="field-label" for="feedback-key">FEEDBACK KEY</label>
+            <input id="feedback-key" type="password" autocomplete="off" placeholder="Enter the configured feedback key" required>
+            <button id="feedback-submit" class="secondary-button" type="submit">Submit correction <span aria-hidden="true">↗</span></button>
+            <div id="feedback-message" class="feedback-message" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+    <footer class="page-footer"><span>STILL — VISUAL RECOGNITION</span><span>OPEN-VOCABULARY · FEEDBACK-LED</span></footer>
+  </main>
+</body>
+</html>
