@@ -89,7 +89,11 @@ class ApiTests(unittest.TestCase):
         self.assertIn("ceramic cup", predict.call_args.args[1])
 
     def test_normal_classification_upload_is_not_saved(self) -> None:
-        with patch.object(api.classifier, "predict", return_value={"caption": "A scene.", "objects": []}):
+        with patch.object(
+            api.classifier,
+            "predict",
+            return_value={"caption": "A scene.", "objects": []},
+        ):
             response = self.client_context.post(
                 "/classify",
                 files={"file": self.upload()},

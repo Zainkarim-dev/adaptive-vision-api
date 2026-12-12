@@ -1,0 +1,409 @@
+{
+  "accuracy": {
+    "f1": 0.0,
+    "false_negatives": 13,
+    "false_positives": 1,
+    "image_exact_label_accuracy": 0.0,
+    "images": 1,
+    "object_jaccard_accuracy": 0.0,
+    "per_class": {
+      "book": {
+        "f1": 0.0,
+        "false_negatives": 2,
+        "false_positives": 0,
+        "object_jaccard_accuracy": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "true_positives": 0
+      },
+      "chair": {
+        "f1": 0.0,
+        "false_negatives": 5,
+        "false_positives": 0,
+        "object_jaccard_accuracy": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "true_positives": 0
+      },
+      "person": {
+        "f1": 0.0,
+        "false_negatives": 2,
+        "false_positives": 0,
+        "object_jaccard_accuracy": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "true_positives": 0
+      },
+      "plant": {
+        "f1": 0.0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "object_jaccard_accuracy": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "true_positives": 0
+      },
+      "table": {
+        "f1": 0.0,
+        "false_negatives": 1,
+        "false_positives": 1,
+        "object_jaccard_accuracy": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "true_positives": 0
+      },
+      "television": {
+        "f1": 0.0,
+        "false_negatives": 2,
+        "false_positives": 0,
+        "object_jaccard_accuracy": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "true_positives": 0
+      }
+    },
+    "precision": 0.0,
+    "recall": 0.0,
+    "scored_objects": 14,
+    "true_positives": 0
+  },
+  "created_at": "2026-12-12T12:51:14.934323+00:00",
+  "dataset": {
+    "annotations_evaluated": 20,
+    "annotations_total": 20,
+    "crowd_flags_available": false,
+    "ground_truth_class_coverage": 0.65,
+    "ground_truth_in_scored_classes": 13,
+    "image_ids": [
+      139
+    ],
+    "image_selection": "first rows in the pinned validation shard",
+    "images_evaluated": 1,
+    "images_in_subset": 1,
+    "images_requested": 1,
+    "name": "COCO 2017 validation",
+    "parquet_shard": "val-00000-of-00002-c4f2e391ee4aba11.parquet",
+    "predictions_excluded": 0,
+    "source": "detection-datasets/coco",
+    "source_revision": "cf0b22332314a937e9dc8a1957b21725430bb41d",
+    "unsupported_ground_truth_excluded": 7
+  },
+  "image_results": [
+    {
+      "exact_label_match": false,
+      "excluded_ground_truth": 7,
+      "excluded_predictions": 0,
+      "false_negatives": 13,
+      "false_positives": 1,
+      "ground_truth": [
+        {
+          "box_xyxy": [
+            236.98,
+            142.51,
+            498.65999999999997,
+            354.52
+          ],
+          "label": "potted plant"
+        },
+        {
+          "box_xyxy": [
+            7.03,
+            167.76,
+            163.38,
+            430.39
+          ],
+          "label": "tv"
+        },
+        {
+          "box_xyxy": [
+            557.21,
+            209.19,
+            1195.77,
+            497.11
+          ],
+          "label": "tv"
+        },
+        {
+          "box_xyxy": [
+            358.98,
+            218.05,
+            773.96,
+            538.9300000000001
+          ],
+          "label": "chair"
+        },
+        {
+          "box_xyxy": [
+            290.69,
+            218.0,
+            643.21,
+            534.48
+          ],
+          "label": "chair"
+        },
+        {
+          "box_xyxy": [
+            413.2,
+            223.01,
+            856.5699999999999,
+            527.38
+          ],
+          "label": "chair"
+        },
+        {
+          "box_xyxy": [
+            317.4,
+            219.24,
+            656.3799999999999,
+            450.07000000000005
+          ],
+          "label": "chair"
+        },
+        {
+          "box_xyxy": [
+            412.8,
+            157.61,
+            878.6500000000001,
+            453.23
+          ],
+          "label": "person"
+        },
+        {
+          "box_xyxy": [
+            384.43,
+            172.21,
+            783.98,
+            380.16
+          ],
+          "label": "person"
+        },
+        {
+          "box_xyxy": [
+            512.22,
+            205.75,
+            1039.18,
+            427.47
+          ],
+          "label": "microwave"
+        },
+        {
+          "box_xyxy": [
+            493.1,
+            174.34,
+            1006.49,
+            456.99
+          ],
+          "label": "refrigerator"
+        },
+        {
+          "box_xyxy": [
+            604.77,
+            305.89,
+            1223.88,
+            657.49
+          ],
+          "label": "book"
+        },
+        {
+          "box_xyxy": [
+            613.24,
+            308.24,
+            1239.3600000000001,
+            662.9200000000001
+          ],
+          "label": "book"
+        },
+        {
+          "box_xyxy": [
+            447.77,
+            121.12,
+            909.51,
+            264.12
+          ],
+          "label": "clock"
+        },
+        {
+          "box_xyxy": [
+            549.06,
+            309.43,
+            1134.7999999999997,
+            708.53
+          ],
+          "label": "vase"
+        },
+        {
+          "box_xyxy": [
+            350.76,
+            208.84,
+            712.89,
+            440.23
+          ],
+          "label": "vase"
+        },
+        {
+          "box_xyxy": [
+            412.25,
+            219.02,
+            834.13,
+            450.56000000000006
+          ],
+          "label": "chair"
+        },
+        {
+          "box_xyxy": [
+            241.24,
+            194.99,
+            496.70000000000005,
+            407.61
+          ],
+          "label": "vase"
+        },
+        {
+          "box_xyxy": [
+            336.79,
+            199.5,
+            683.3100000000001,
+            415.73
+          ],
+          "label": "vase"
+        },
+        {
+          "box_xyxy": [
+            321.21,
+            231.22,
+            767.98,
+            551.37
+          ],
+          "label": "dining table"
+        }
+      ],
+      "image_height": 426,
+      "image_id": 139,
+      "image_width": 640,
+      "latency_seconds": 795.1596787000017,
+      "per_class": {
+        "book": [
+          0,
+          0,
+          2
+        ],
+        "chair": [
+          0,
+          0,
+          5
+        ],
+        "person": [
+          0,
+          0,
+          2
+        ],
+        "plant": [
+          0,
+          0,
+          1
+        ],
+        "table": [
+          0,
+          1,
+          1
+        ],
+        "television": [
+          0,
+          0,
+          2
+        ]
+      },
+      "predictions": [
+        {
+          "best_iou_any_label": 0.22617684368445357,
+          "best_iou_same_label": 0.07559472194856308,
+          "box": {
+            "xmax": 447.0,
+            "xmin": 312.0,
+            "ymax": 318.0,
+            "ymin": 227.0
+          },
+          "confidence": 0.5148858428001404,
+          "label": "dining table"
+        }
+      ],
+      "true_positives": 0
+    }
+  ],
+  "models": {
+    "candidate_labels": [
+      "person",
+      "bicycle",
+      "car",
+      "motorcycle",
+      "airplane",
+      "bus",
+      "train",
+      "truck",
+      "boat",
+      "traffic light",
+      "bird",
+      "cat",
+      "dog",
+      "horse",
+      "sheep",
+      "cow",
+      "elephant",
+      "bear",
+      "zebra",
+      "giraffe",
+      "backpack",
+      "umbrella",
+      "handbag",
+      "suitcase",
+      "sports ball",
+      "bottle",
+      "cup",
+      "bowl",
+      "sandwich",
+      "pizza",
+      "cake",
+      "chair",
+      "couch",
+      "potted plant",
+      "bed",
+      "dining table",
+      "tv",
+      "laptop",
+      "mouse",
+      "keyboard",
+      "cell phone",
+      "book"
+    ],
+    "caption": "Salesforce/blip-image-captioning-base",
+    "class_policy": "Only COCO categories with a normalized equivalent among the service's default candidate labels are queried and scored. The mirror does not expose crowd flags.",
+    "confidence_threshold": 0.3,
+    "detector": "IDEA-Research/grounding-dino-tiny",
+    "iou_threshold": 0.5
+  },
+  "performance": {
+    "images_per_second": 0.0012576090397778841,
+    "latency_samples": [
+      795.1596787000017
+    ],
+    "max_latency_seconds": 795.1596787000017,
+    "mean_latency_seconds": 795.1596787000017,
+    "p50_latency_seconds": 795.1596787000017,
+    "p95_latency_seconds": 795.1596787000017,
+    "scope": "object detector inference only; caption generation excluded"
+  },
+  "run_config_sha256": "8ec207d97672bd8fb85866388aa389f13424bae8baa9d20fa56498103f33b777",
+  "runtime": {
+    "device": "cpu",
+    "inference_batch_size": 4,
+    "processor": "Intel64 Family 6 Model 126 Stepping 5, GenuineIntel",
+    "python": "3.11.9",
+    "torch": "2.15.0+cpu",
+    "torch_threads": 4,
+    "transformers": "5.27.1",
+    "warmup_calls": 0,
+    "warmup_seconds": 0.0
+  },
+  "status": "complete",
+  "updated_at": "2026-12-12T13:04:37.189604+00:00"
+}

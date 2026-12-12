@@ -57,11 +57,13 @@ class FeedbackStoreTests(unittest.TestCase):
         with closing(sqlite3.connect(self.database_path)) as connection:
             connection.execute(
                 "CREATE TABLE feedback_examples "
-                "(id INTEGER PRIMARY KEY, image BLOB NOT NULL, labels_json TEXT NOT NULL, created_at TEXT NOT NULL)"
+                "(id INTEGER PRIMARY KEY, image BLOB NOT NULL, "
+                "labels_json TEXT NOT NULL, created_at TEXT NOT NULL)"
             )
             connection.execute(
                 "CREATE TABLE feedback_categories "
-                "(label_key TEXT PRIMARY KEY, label TEXT NOT NULL, feedback_count INTEGER NOT NULL, last_seen TEXT NOT NULL)"
+                "(label_key TEXT PRIMARY KEY, label TEXT NOT NULL, "
+                "feedback_count INTEGER NOT NULL, last_seen TEXT NOT NULL)"
             )
             connection.commit()
 

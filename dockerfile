@@ -1,15 +1,11 @@
-FROM python:3.10-slim 
-WORKDIR /app 
+FROM python:3.11-slim
+WORKDIR /app
 RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential \
-    libpq-dev \
     curl \
     && rm -rf /var/lib/apt/lists/*
-COPY app/requirments.txt requirements.txt
-RUN pip install --no-cache-dir -r requirements.txt
-
-RUN pip install --no-cache-dir gunicorn
-RUN pip  install --no-cache-dir psycopg2-binary
+COPY requirements.txt .
+RUN python -m pip install --no-cache-dir -r requirements.txt
 COPY ./app /app/app
 RUN useradd -m -u 1000 appuser && mkdir -p /app/data && chown -R appuser:appuser /app
 USER appuser

@@ -6,3 +6,4 @@ __pycache__/
 !.env.example
 .pytest_cache/
 data/feedback.sqlite3*
+data/evaluation/

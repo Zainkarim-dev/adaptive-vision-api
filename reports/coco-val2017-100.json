@@ -1,0 +1,970 @@
+{
+  "accuracy": {
+    "f1": 0.0,
+    "false_negatives": 63,
+    "false_positives": 61,
+    "image_exact_label_accuracy": 0.0,
+    "images": 10,
+    "object_jaccard_accuracy": 0.0,
+    "per_class": {
+      "airplane": {
+        "f1": 0.0,
+        "false_negatives": 0,
+        "false_positives": 2,
+        "object_jaccard_accuracy": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "true_positives": 0
+      },
+      "backpack": {
+        "f1": 0.0,
+        "false_negatives": 2,
+        "false_positives": 0,
+        "object_jaccard_accuracy": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "true_positives": 0
+      },
+      "bag": {
+        "f1": 0.0,
+        "false_negatives": 2,
+        "false_positives": 1,
+        "object_jaccard_accuracy": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "true_positives": 0
+      },
+      "ball": {
+        "f1": 0.0,
+        "false_negatives": 1,
+        "false_positives": 2,
+        "object_jaccard_accuracy": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "true_positives": 0
+      },
+      "bear": {
+        "f1": 0.0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "object_jaccard_accuracy": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "true_positives": 0
+      },
+      "bed": {
+        "f1": 0.0,
+        "false_negatives": 2,
+        "false_positives": 0,
+        "object_jaccard_accuracy": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "true_positives": 0
+      },
+      "book": {
+        "f1": 0.0,
+        "false_negatives": 16,
+        "false_positives": 0,
+        "object_jaccard_accuracy": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "true_positives": 0
+      },
+      "cake": {
+        "f1": 0.0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "object_jaccard_accuracy": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "true_positives": 0
+      },
+      "car": {
+        "f1": 0.0,
+        "false_negatives": 1,
+        "false_positives": 0,
+        "object_jaccard_accuracy": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "true_positives": 0
+      },
+      "cat": {
+        "f1": 0.0,
+        "false_negatives": 0,
+        "false_positives": 6,
+        "object_jaccard_accuracy": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "true_positives": 0
+      },
+      "chair": {
+        "f1": 0.0,
+        "false_negatives": 6,
+        "false_positives": 3,
+        "object_jaccard_accuracy": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "true_positives": 0
+      },
+      "cow": {
+        "f1": 0.0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "object_jaccard_accuracy": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "true_positives": 0
+      },
+      "dog": {
+        "f1": 0.0,
+        "false_negatives": 0,
+        "false_positives": 2,
+        "object_jaccard_accuracy": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "true_positives": 0
+      },
+      "giraffe": {
+        "f1": 0.0,
+        "false_negatives": 0,
+        "false_positives": 5,
+        "object_jaccard_accuracy": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "true_positives": 0
+      },
+      "horse": {
+        "f1": 0.0,
+        "false_negatives": 0,
+        "false_positives": 2,
+        "object_jaccard_accuracy": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "true_positives": 0
+      },
+      "keyboard": {
+        "f1": 0.0,
+        "false_negatives": 0,
+        "false_positives": 2,
+        "object_jaccard_accuracy": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "true_positives": 0
+      },
+      "laptop": {
+        "f1": 0.0,
+        "false_negatives": 0,
+        "false_positives": 3,
+        "object_jaccard_accuracy": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "true_positives": 0
+      },
+      "person": {
+        "f1": 0.0,
+        "false_negatives": 25,
+        "false_positives": 0,
+        "object_jaccard_accuracy": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "true_positives": 0
+      },
+      "phone": {
+        "f1": 0.0,
+        "false_negatives": 0,
+        "false_positives": 5,
+        "object_jaccard_accuracy": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "true_positives": 0
+      },
+      "pizza": {
+        "f1": 0.0,
+        "false_negatives": 0,
+        "false_positives": 3,
+        "object_jaccard_accuracy": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "true_positives": 0
+      },
+      "plant": {
+        "f1": 0.0,
+        "false_negatives": 3,
+        "false_positives": 1,
+        "object_jaccard_accuracy": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "true_positives": 0
+      },
+      "sandwich": {
+        "f1": 0.0,
+        "false_negatives": 0,
+        "false_positives": 2,
+        "object_jaccard_accuracy": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "true_positives": 0
+      },
+      "sheep": {
+        "f1": 0.0,
+        "false_negatives": 0,
+        "false_positives": 2,
+        "object_jaccard_accuracy": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "true_positives": 0
+      },
+      "table": {
+        "f1": 0.0,
+        "false_negatives": 1,
+        "false_positives": 8,
+        "object_jaccard_accuracy": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "true_positives": 0
+      },
+      "television": {
+        "f1": 0.0,
+        "false_negatives": 2,
+        "false_positives": 0,
+        "object_jaccard_accuracy": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "true_positives": 0
+      },
+      "traffic light": {
+        "f1": 0.0,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "object_jaccard_accuracy": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "true_positives": 0
+      },
+      "train": {
+        "f1": 0.0,
+        "false_negatives": 0,
+        "false_positives": 5,
+        "object_jaccard_accuracy": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "true_positives": 0
+      },
+      "truck": {
+        "f1": 0.0,
+        "false_negatives": 1,
+        "false_positives": 4,
+        "object_jaccard_accuracy": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "true_positives": 0
+      }
+    },
+    "precision": 0.0,
+    "recall": 0.0,
+    "scored_objects": 124,
+    "true_positives": 0
+  },
+  "created_at": "2026-12-12T10:29:41.268926+00:00",
+  "dataset": {
+    "annotations_evaluated": 81,
+    "annotations_total": 714,
+    "crowd_flags_available": false,
+    "ground_truth_class_coverage": 0.7777777777777778,
+    "ground_truth_in_scored_classes": 63,
+    "image_ids": [
+      139,
+      285,
+      632,
+      724,
+      776,
+      785,
+      802,
+      872,
+      885,
+      1000,
+      1268,
+      1296,
+      1353,
+      1425,
+      1490,
+      1503,
+      1532,
+      1584,
+      1675,
+      1761,
+      1818,
+      1993,
+      2006,
+      2149,
+      2153,
+      2157,
+      2261,
+      2299,
+      2431,
+      2473,
+      2532,
+      2587,
+      2592,
+      2685,
+      2923,
+      3156,
+      3255,
+      3501,
+      3553,
+      3661,
+      3845,
+      3934,
+      4134,
+      4395,
+      4495,
+      4765,
+      4795,
+      5001,
+      5037,
+      5060,
+      5193,
+      5477,
+      5503,
+      5529,
+      5586,
+      5600,
+      5992,
+      6012,
+      6040,
+      6213,
+      6460,
+      6471,
+      6614,
+      6723,
+      6763,
+      6771,
+      6818,
+      6894,
+      6954,
+      7088,
+      7108,
+      7278,
+      7281,
+      7386,
+      7511,
+      7574,
+      7784,
+      7795,
+      7816,
+      7818,
+      7888,
+      7977,
+      7991,
+      8021,
+      8211,
+      8277,
+      8532,
+      8629,
+      8690,
+      8762,
+      8844,
+      8899,
+      9378,
+      9400,
+      9448,
+      9483,
+      9590,
+      9769,
+      9772,
+      9891
+    ],
+    "image_selection": "first rows in the pinned validation shard",
+    "images_evaluated": 10,
+    "images_in_subset": 100,
+    "images_requested": 100,
+    "name": "COCO 2017 validation",
+    "parquet_shard": "val-00000-of-00002-c4f2e391ee4aba11.parquet",
+    "predictions_excluded": 0,
+    "source": "detection-datasets/coco",
+    "source_revision": "cf0b22332314a937e9dc8a1957b21725430bb41d",
+    "unsupported_ground_truth_excluded": 18
+  },
+  "image_results": [
+    {
+      "exact_label_match": false,
+      "excluded_ground_truth": 7,
+      "excluded_predictions": 0,
+      "false_negatives": 13,
+      "false_positives": 1,
+      "image_id": 139,
+      "latency_seconds": 814.4169690999988,
+      "per_class": {
+        "book": [
+          0,
+          0,
+          2
+        ],
+        "chair": [
+          0,
+          0,
+          5
+        ],
+        "person": [
+          0,
+          0,
+          2
+        ],
+        "plant": [
+          0,
+          0,
+          1
+        ],
+        "table": [
+          0,
+          1,
+          1
+        ],
+        "television": [
+          0,
+          0,
+          2
+        ]
+      },
+      "true_positives": 0
+    },
+    {
+      "exact_label_match": false,
+      "excluded_ground_truth": 0,
+      "excluded_predictions": 0,
+      "false_negatives": 1,
+      "false_positives": 17,
+      "image_id": 285,
+      "latency_seconds": 562.0171519999985,
+      "per_class": {
+        "airplane": [
+          0,
+          1,
+          0
+        ],
+        "ball": [
+          0,
+          1,
+          0
+        ],
+        "bear": [
+          0,
+          0,
+          1
+        ],
+        "cat": [
+          0,
+          1,
+          0
+        ],
+        "chair": [
+          0,
+          2,
+          0
+        ],
+        "cow": [
+          0,
+          1,
+          0
+        ],
+        "dog": [
+          0,
+          1,
+          0
+        ],
+        "giraffe": [
+          0,
+          1,
+          0
+        ],
+        "horse": [
+          0,
+          1,
+          0
+        ],
+        "laptop": [
+          0,
+          1,
+          0
+        ],
+        "phone": [
+          0,
+          1,
+          0
+        ],
+        "pizza": [
+          0,
+          1,
+          0
+        ],
+        "sandwich": [
+          0,
+          1,
+          0
+        ],
+        "sheep": [
+          0,
+          1,
+          0
+        ],
+        "table": [
+          0,
+          2,
+          0
+        ],
+        "train": [
+          0,
+          1,
+          0
+        ]
+      },
+      "true_positives": 0
+    },
+    {
+      "exact_label_match": false,
+      "excluded_ground_truth": 0,
+      "excluded_predictions": 0,
+      "false_negatives": 18,
+      "false_positives": 9,
+      "image_id": 632,
+      "latency_seconds": 666.2851909000001,
+      "per_class": {
+        "bed": [
+          0,
+          0,
+          1
+        ],
+        "book": [
+          0,
+          0,
+          14
+        ],
+        "cat": [
+          0,
+          1,
+          0
+        ],
+        "chair": [
+          0,
+          1,
+          1
+        ],
+        "keyboard": [
+          0,
+          1,
+          0
+        ],
+        "laptop": [
+          0,
+          1,
+          0
+        ],
+        "phone": [
+          0,
+          1,
+          0
+        ],
+        "plant": [
+          0,
+          0,
+          2
+        ],
+        "table": [
+          0,
+          2,
+          0
+        ],
+        "train": [
+          0,
+          1,
+          0
+        ],
+        "truck": [
+          0,
+          1,
+          0
+        ]
+      },
+      "true_positives": 0
+    },
+    {
+      "exact_label_match": false,
+      "excluded_ground_truth": 2,
+      "excluded_predictions": 0,
+      "false_negatives": 2,
+      "false_positives": 19,
+      "image_id": 724,
+      "latency_seconds": 689.3743305999997,
+      "per_class": {
+        "airplane": [
+          0,
+          1,
+          0
+        ],
+        "bag": [
+          0,
+          1,
+          0
+        ],
+        "ball": [
+          0,
+          1,
+          0
+        ],
+        "cake": [
+          0,
+          1,
+          0
+        ],
+        "car": [
+          0,
+          0,
+          1
+        ],
+        "cat": [
+          0,
+          1,
+          0
+        ],
+        "dog": [
+          0,
+          1,
+          0
+        ],
+        "giraffe": [
+          0,
+          1,
+          0
+        ],
+        "horse": [
+          0,
+          1,
+          0
+        ],
+        "keyboard": [
+          0,
+          1,
+          0
+        ],
+        "laptop": [
+          0,
+          1,
+          0
+        ],
+        "phone": [
+          0,
+          1,
+          0
+        ],
+        "pizza": [
+          0,
+          1,
+          0
+        ],
+        "plant": [
+          0,
+          1,
+          0
+        ],
+        "sandwich": [
+          0,
+          1,
+          0
+        ],
+        "sheep": [
+          0,
+          1,
+          0
+        ],
+        "table": [
+          0,
+          1,
+          0
+        ],
+        "traffic light": [
+          0,
+          1,
+          0
+        ],
+        "train": [
+          0,
+          1,
+          0
+        ],
+        "truck": [
+          0,
+          1,
+          1
+        ]
+      },
+      "true_positives": 0
+    },
+    {
+      "exact_label_match": false,
+      "excluded_ground_truth": 3,
+      "excluded_predictions": 0,
+      "false_negatives": 1,
+      "false_positives": 3,
+      "image_id": 776,
+      "latency_seconds": 799.7214026999991,
+      "per_class": {
+        "bed": [
+          0,
+          0,
+          1
+        ],
+        "cat": [
+          0,
+          1,
+          0
+        ],
+        "pizza": [
+          0,
+          1,
+          0
+        ],
+        "table": [
+          0,
+          1,
+          0
+        ]
+      },
+      "true_positives": 0
+    },
+    {
+      "exact_label_match": false,
+      "excluded_ground_truth": 1,
+      "excluded_predictions": 0,
+      "false_negatives": 1,
+      "false_positives": 3,
+      "image_id": 785,
+      "latency_seconds": 790.7809624999991,
+      "per_class": {
+        "giraffe": [
+          0,
+          1,
+          0
+        ],
+        "person": [
+          0,
+          0,
+          1
+        ],
+        "phone": [
+          0,
+          1,
+          0
+        ],
+        "train": [
+          0,
+          1,
+          0
+        ]
+      },
+      "true_positives": 0
+    },
+    {
+      "exact_label_match": false,
+      "excluded_ground_truth": 2,
+      "excluded_predictions": 0,
+      "false_negatives": 0,
+      "false_positives": 4,
+      "image_id": 802,
+      "latency_seconds": 772.9951957000012,
+      "per_class": {
+        "phone": [
+          0,
+          1,
+          0
+        ],
+        "table": [
+          0,
+          1,
+          0
+        ],
+        "train": [
+          0,
+          1,
+          0
+        ],
+        "truck": [
+          0,
+          1,
+          0
+        ]
+      },
+      "true_positives": 0
+    },
+    {
+      "exact_label_match": false,
+      "excluded_ground_truth": 1,
+      "excluded_predictions": 0,
+      "false_negatives": 3,
+      "false_positives": 2,
+      "image_id": 872,
+      "latency_seconds": 514.4084865999976,
+      "per_class": {
+        "ball": [
+          0,
+          0,
+          1
+        ],
+        "giraffe": [
+          0,
+          1,
+          0
+        ],
+        "person": [
+          0,
+          0,
+          2
+        ],
+        "truck": [
+          0,
+          1,
+          0
+        ]
+      },
+      "true_positives": 0
+    },
+    {
+      "exact_label_match": false,
+      "excluded_ground_truth": 1,
+      "excluded_predictions": 0,
+      "false_negatives": 8,
+      "false_positives": 3,
+      "image_id": 885,
+      "latency_seconds": 749.318766299999,
+      "per_class": {
+        "cat": [
+          0,
+          2,
+          0
+        ],
+        "giraffe": [
+          0,
+          1,
+          0
+        ],
+        "person": [
+          0,
+          0,
+          8
+        ]
+      },
+      "true_positives": 0
+    },
+    {
+      "exact_label_match": false,
+      "excluded_ground_truth": 1,
+      "excluded_predictions": 0,
+      "false_negatives": 16,
+      "false_positives": 0,
+      "image_id": 1000,
+      "latency_seconds": 636.1170458999986,
+      "per_class": {
+        "backpack": [
+          0,
+          0,
+          2
+        ],
+        "bag": [
+          0,
+          0,
+          2
+        ],
+        "person": [
+          0,
+          0,
+          12
+        ]
+      },
+      "true_positives": 0
+    }
+  ],
+  "models": {
+    "candidate_labels": [
+      "person",
+      "bicycle",
+      "car",
+      "motorcycle",
+      "airplane",
+      "bus",
+      "train",
+      "truck",
+      "boat",
+      "traffic light",
+      "bird",
+      "cat",
+      "dog",
+      "horse",
+      "sheep",
+      "cow",
+      "elephant",
+      "bear",
+      "zebra",
+      "giraffe",
+      "backpack",
+      "umbrella",
+      "handbag",
+      "suitcase",
+      "sports ball",
+      "bottle",
+      "cup",
+      "bowl",
+      "sandwich",
+      "pizza",
+      "cake",
+      "chair",
+      "couch",
+      "potted plant",
+      "bed",
+      "dining table",
+      "tv",
+      "laptop",
+      "mouse",
+      "keyboard",
+      "cell phone",
+      "book"
+    ],
+    "caption": "Salesforce/blip-image-captioning-base",
+    "class_policy": "Only COCO categories with a normalized equivalent among the service's default candidate labels are queried and scored. The mirror does not expose crowd flags.",
+    "confidence_threshold": 0.3,
+    "detector": "IDEA-Research/grounding-dino-tiny",
+    "iou_threshold": 0.5
+  },
+  "performance": {
+    "images_per_second": 0.0014295035665345143,
+    "latency_samples": [
+      814.4169690999988,
+      562.0171519999985,
+      666.2851909000001,
+      689.3743305999997,
+      799.7214026999991,
+      790.7809624999991,
+      772.9951957000012,
+      514.4084865999976,
+      749.318766299999,
+      636.1170458999986
+    ],
+    "max_latency_seconds": 814.4169690999988,
+    "mean_latency_seconds": 699.5435502299991,
+    "p50_latency_seconds": 689.3743305999997,
+    "p95_latency_seconds": 814.4169690999988,
+    "scope": "object detector inference only; caption generation excluded"
+  },
+  "run_config_sha256": "a8afd2a23d5e7e40a2a59f1977dde7a9f65cfad5a32ba78372ad9107f81571a5",
+  "runtime": {
+    "device": "cpu",
+    "inference_batch_size": 4,
+    "processor": "Intel64 Family 6 Model 126 Stepping 5, GenuineIntel",
+    "python": "3.11.9",
+    "torch": "2.15.0+cpu",
+    "torch_threads": 4,
+    "transformers": "5.27.1",
+    "warmup_calls": 0,
+    "warmup_seconds": 0.0
+  },
+  "status": "in_progress",
+  "updated_at": "2026-12-12T12:26:23.222855+00:00"
+}

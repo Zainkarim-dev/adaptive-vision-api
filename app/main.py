@@ -11,8 +11,10 @@ from starlette.concurrency import run_in_threadpool
 
 from app.schemas.prediction import (
     FeedbackCategoriesResponse,
+    FeedbackCategory,
     FeedbackResponse,
     HealthResponse,
+    LearnedCategory,
     PredictionResponse,
 )
 from app.services.classifier import classifier
@@ -46,7 +48,7 @@ def require_feedback_api_key(
 
 
 @asynccontextmanager
-async def lifespan(app: FastAPI):
+async def lifespan(_app: FastAPI):
     await run_in_threadpool(feedback_store.initialize)
     logger.info("Image recognition API is ready")
     yield
@@ -171,7 +173,10 @@ async def classify_image(
 
     return PredictionResponse(
         **prediction,
-        learned_categories=learned_categories,
+        learned_categories=[
+            LearnedCategory(**category)
+            for category in learned_categories
+        ],
         device_used=str(classifier.device),
     )
 
@@ -221,7 +226,14 @@ async def submit_feedback(
 )
 async def list_feedback_categories():
     summary = await run_in_threadpool(feedback_store.get_summary)
-    return FeedbackCategoriesResponse(**summary)
+    return FeedbackCategoriesResponse(
+        total_examples=summary["total_examples"],
+        total_categories=summary["total_categories"],
+        categories=[
+            FeedbackCategory(**category)
+            for category in summary["categories"]
+        ],
+    )
 
 
 if __name__ == "__main__":

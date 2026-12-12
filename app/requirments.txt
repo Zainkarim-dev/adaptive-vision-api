@@ -1,9 +1,0 @@
-fastapi
-uvicorn[standard]
-python-multipart
-pydantic
-torch
-torchvision
-Pillow
-numpy
-transformers>=5,<6

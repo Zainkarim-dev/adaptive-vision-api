@@ -4,8 +4,26 @@ import sqlite3
 from contextlib import closing
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import TypedDict
 
 import numpy as np
+
+
+class LearnedCategory(TypedDict):
+    label: str
+    similarity: float
+    examples: int
+
+
+class FeedbackCategory(TypedDict):
+    label: str
+    feedback_count: int
+
+
+class FeedbackSummary(TypedDict):
+    total_examples: int
+    total_categories: int
+    categories: list[FeedbackCategory]
 
 
 class FeedbackStore:
@@ -80,10 +98,13 @@ class FeedbackStore:
 
         with closing(self._connect()) as connection, connection:
             cursor = connection.execute(
-                "INSERT INTO feedback_examples (image, labels_json, embedding, created_at) VALUES (?, ?, ?, ?)",
+                "INSERT INTO feedback_examples "
+                "(image, labels_json, embedding, created_at) VALUES (?, ?, ?, ?)",
                 (image_bytes, json.dumps(normalized_labels), feature_vector.tobytes(), timestamp),
             )
-            example_id = int(cursor.lastrowid)
+            if cursor.lastrowid is None:
+                raise RuntimeError("SQLite did not return the feedback example ID")
+            example_id = cursor.lastrowid
 
             for label in normalized_labels:
                 label_key = label.casefold()
@@ -99,7 +120,8 @@ class FeedbackStore:
                     (label_key, label, timestamp),
                 )
                 prototype = connection.execute(
-                    "SELECT embedding_mean, feedback_count FROM feedback_prototypes WHERE label_key = ?",
+                    "SELECT embedding_mean, feedback_count "
+                    "FROM feedback_prototypes WHERE label_key = ?",
                     (label_key,),
                 ).fetchone()
                 if prototype is None:
@@ -118,7 +140,9 @@ class FeedbackStore:
                     if previous_mean.shape != feature_vector.shape:
                         raise ValueError("Feedback embeddings have incompatible dimensions")
                     feedback_count = int(prototype[1]) + 1
-                    mean_embedding = previous_mean + (feature_vector - previous_mean) / feedback_count
+                    mean_embedding = (
+                        previous_mean + (feature_vector - previous_mean) / feedback_count
+                    )
                     connection.execute(
                         """
                         UPDATE feedback_prototypes
@@ -146,7 +170,7 @@ class FeedbackStore:
         embedding: list[float],
         similarity_threshold: float = 0.85,
         limit: int = 10,
-    ) -> list[dict[str, str | float | int]]:
+    ) -> list[LearnedCategory]:
         self.initialize()
         query_vector = np.asarray(embedding, dtype=np.float32)
         query_norm = np.linalg.norm(query_vector)
@@ -159,7 +183,7 @@ class FeedbackStore:
                 "SELECT label, embedding_mean, feedback_count FROM feedback_prototypes"
             ).fetchall()
 
-        matches = []
+        matches: list[LearnedCategory] = []
         for label, embedding_bytes, feedback_count in prototypes:
             prototype = np.frombuffer(embedding_bytes, dtype=np.float32)
             if prototype.shape != query_vector.shape:
@@ -195,7 +219,7 @@ class FeedbackStore:
             ).fetchall()
         return [row[0] for row in rows]
 
-    def get_summary(self) -> dict[str, int | list[dict[str, int | str]]]:
+    def get_summary(self) -> FeedbackSummary:
         self.initialize()
         with closing(self._connect()) as connection:
             example_count = connection.execute(
@@ -213,7 +237,7 @@ class FeedbackStore:
             "total_examples": int(example_count),
             "total_categories": len(categories),
             "categories": [
-                {"label": label, "feedback_count": int(count)}
+                {"label": str(label), "feedback_count": int(count)}
                 for label, count in categories
             ],
         }

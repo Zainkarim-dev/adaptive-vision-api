@@ -4,37 +4,65 @@ A small FastAPI service that describes images, identifies visible objects, and l
 
 ## Run locally
 
-Use Python 3.10 or newer. From the project root, install the dependencies and start the development server:
+Use Python 3.11 or newer and install [uv](https://docs.astral.sh/uv/). From the project root, install the locked dependencies and start the development server:
 
 ```powershell
-python -m pip install -r app/requirments.txt
+uv sync --locked --group dev
 $env:FEEDBACK_API_KEY = [guid]::NewGuid().ToString("N")
-python -m uvicorn app.main:app --reload
+uv run --locked python -m uvicorn app.main:app --reload
 ```
 
 The image recognition interface will be available at <http://localhost:8000>. Interactive API documentation is at <http://localhost:8000/docs>.
+`FEEDBACK_API_KEY` enables the protected feedback endpoints; without it, feedback collection is disabled. `FEEDBACK_DB_PATH` defaults to `data/feedback.sqlite3`. See `.env.example` for the available environment variables. For Docker Compose, copy it to `.env` and replace the example API key.
 
 ## Tests
 
-Install the test client dependency and run the API and feedback-store tests:
+The test and development tools are included in the `dev` dependency group:
 
 ```powershell
-python -m pip install -r tests/requirements.txt
-python -m unittest discover -s tests -v
+uv run --locked python -m unittest discover -s tests -v
+uv run --locked ruff check app scripts tests main.py
+uv run --locked pyright app scripts tests
+uv run --locked pip-audit
 ```
 
 The model pipelines are mocked in these tests, so they run without downloading the captioning or detection checkpoints.
+
+## Model evaluation
+
+Run the opt-in COCO evaluation to measure object-detection accuracy and inference performance on the first 100 COCO 2017 validation images:
+
+```powershell
+uv run --locked --group dev --group evaluation python -m scripts.evaluate_coco --num-images 100 --warmup 0 --dataset-dir data/evaluation/coco2017 --output reports/coco-val2017-100.json
+```
+
+The evaluator downloads and caches a pinned COCO validation Parquet shard from the [Hugging Face COCO mirror](https://huggingface.co/datasets/detection-datasets/coco) (about 404 MB), then extracts only the selected images. Model weights may also be downloaded on first use. The command skips the unscored warmup inference; the first measured prediction may include cold-start overhead. Candidate-label inference is batched in groups of eight to reduce CPU overhead. A JSON checkpoint is written after each image, and rerunning with the same configuration resumes completed images. The report includes box-matched precision, recall, F1, image-level exact-label accuracy, and detector-only mean/p50/p95 latency and throughput; caption generation is excluded from latency. Box matching uses IoU 0.5. The detector is queried only for COCO classes with a direct equivalent among the service's default labels; the report lists the queried labels and coverage. The mirror stores ground-truth boxes in absolute `xyxy` coordinates; the evaluator validates they fit each image. The mirror does not expose crowd flags. This is a fixed-threshold subset benchmark, not official COCO mAP, and it does not score captions.
+
+To inspect raw predictions and matching overlap for the first image, run:
+
+```powershell
+uv run --locked --group dev --group evaluation python -m scripts.evaluate_coco --num-images 1 --warmup 0 --dataset-dir data/evaluation/coco2017 --output reports/coco-diagnostic-image-139.json
+```
+
+Each evaluated image stores detector labels, confidence scores, pixel-coordinate boxes, image dimensions, COCO ground-truth boxes, and best IoU with any label and with the same label. The diagnostic report uses a separate output file so it does not alter or reset the 100-image checkpoint.
 
 ## Run with Docker Compose
 
 With Docker Desktop running, build and start the service from the project root:
 
+`requirements.txt` is generated from `uv.lock` for the container build. After changing dependencies, refresh both files with:
+
 ```powershell
-$env:FEEDBACK_API_KEY = [guid]::NewGuid().ToString("N")
+uv lock
+uv export --locked --no-dev --format requirements-txt --output-file requirements.txt
+```
+
+```powershell
+Copy-Item .env.example .env
 docker compose up --build
 ```
 
-The service listens on port 8000. Stop it with `Ctrl+C`; to remove the container afterward, run `docker compose down`.
+The service listens on port 8000. Compose reads `.env` automatically. Stop it with `Ctrl+C`; to remove the container afterward, run `docker compose down`.
 
 ## Routes
 
@@ -104,7 +132,9 @@ app/
 	main.py                 FastAPI application and routes
 	schemas/prediction.py   API response models
 	services/classifier.py  Captioning and object detection models
-	requirments.txt         Python dependencies
-compose.yaml              Docker Compose service definition
-dockerfile                Container build instructions
+pyproject.toml            Runtime and development dependencies/tool configuration
+uv.lock                   Cross-platform dependency lock
+requirements.txt           Locked runtime dependencies for the container
+compose.yaml               Docker Compose service definition
+dockerfile                 Container build instructions
 ```
